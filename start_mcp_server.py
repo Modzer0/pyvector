@@ -34,7 +34,9 @@ try:
     MCP_AVAILABLE = True
 except ImportError:
     MCP_AVAILABLE = False
-    from pyvector.simple_server import PyVectorHTTPServer
+
+# Always import HTTP server for fallback mode
+from pyvector.simple_server import PyVectorHTTPServer
 
 
 def print_banner():
