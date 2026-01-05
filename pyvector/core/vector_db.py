@@ -32,7 +32,10 @@ try:
     FAISS_AVAILABLE = True
 except ImportError:
     FAISS_AVAILABLE = False
-    from pyvector.core.simple_index import SimpleVectorIndex
+    faiss = None
+
+# Always import SimpleVectorIndex for fallback
+from pyvector.core.simple_index import SimpleVectorIndex
 
 
 class VectorDatabase:
